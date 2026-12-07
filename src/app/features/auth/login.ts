@@ -46,7 +46,9 @@ export class LoginComponent {
     .pipe(finalize(() => this.loading.set(false)))
     .subscribe({
       next: () => this.router.navigateByUrl('/dashboard'),
-      error: e => { this.error.set(e.error?.message ?? 'Login failed');},
+      error: e => { this.error.set(e.status === 429
+            ? 'Too many attempts. Please wait a few seconds and try again.'
+            : (e.error?.message ?? 'Login failed'));},
     });
   }
 }

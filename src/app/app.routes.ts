@@ -15,5 +15,7 @@ export const routes: Routes = [
     loadComponent: () => import('./features/transactions/history').then(m => m.HistoryComponent) },
   { path: 'admin', canActivate: [authGuard, adminGuard],
     loadComponent: () => import('./features/admin/admin').then(m => m.AdminComponent) },
+  { path: 'audit', canActivate: [authGuard, adminGuard],
+    loadComponent: () => import('./features/admin/audit').then(m => m.AuditComponent) },
   { path: '**', redirectTo: 'dashboard' },
 ];

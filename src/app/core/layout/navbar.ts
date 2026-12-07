@@ -14,6 +14,7 @@ import { AuthService } from '../services/auth.service';
       <a routerLink="/history" routerLinkActive="active">History</a>
       @if (auth.isAdmin()) {
         <a routerLink="/admin" routerLinkActive="active">Admin</a>
+        <a routerLink="/audit" routerLinkActive="active">Audit</a>
       }
       <span class="spacer"></span>
       <span class="avatar">{{ initial() }}</span>

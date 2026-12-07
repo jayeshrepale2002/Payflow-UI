@@ -28,3 +28,12 @@ export interface FraudFlag {
   amount: number;
   createdAt: string;
 }
+
+export interface AuditLog {
+  id: number;
+  occurredAt: string;
+  action: string;
+  actor: string;
+  summary: string;
+  entityId: string | null;
+}
